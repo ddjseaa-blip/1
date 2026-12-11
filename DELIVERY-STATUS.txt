@@ -1,0 +1,30 @@
+vitRemote / AppPilot — FULL SOURCE UPDATE
+Date: 11 December 2026
+
+PACKAGE TYPE
+This is the complete Android + Admin source project. It is not a prebuilt or device-tested APK.
+
+CHANGES INCLUDED IN THIS PACKAGE
+- Keeps the existing vitRemote local HTTPS + PIN controller separate from AppPilot Firebase features.
+- Keeps the MediaProjection capture service and H.264 encoder, including encoder-ready reporting and JPEG fallback from the source update.
+- Includes Firebase AppPilot bridge and the existing five-feature Admin controls, target selectors, website URL settings, command console, remote input controls, form-field review/fill flow, and Kiosk request/status UI.
+- Keeps the old controller asset at app/src/main/assets/index.html and its local WebSocket/HTTPS path.
+- Updates Android compileSdk to 37 and AndroidX Core KTX to 1.19.1 to address the previously reported AAR metadata requirement.
+- Updates GitHub Actions SDK installation and build validation to Android 37; setup-java v5 and current action versions are retained.
+
+IMPORTANT OUTSTANDING ITEM — DO NOT MISUNDERSTAND THE PREVIEW
+The new Admin page still contains the legacy local HTTPS/PIN controller preview. It is NOT a native AppPilot cloud MediaProjection viewer. This package does not yet implement the requested WebRTC/TURN stream from CaptureService to the new Admin panel, nor pointer/tap overlay and keyboard controls bound to that new cloud video surface. Firebase RTDB is used for signalling/commands, not continuous video frames. The existing Admin remote-input controls are separate commands and do not prove the video preview is connected.
+
+OTHER VERIFICATION LIMITS
+- No successful Gradle build or APK was produced in this environment. GitHub Actions must run to verify compilation.
+- No Android 10 or Android 15 real-device regression test has been completed.
+- Kiosk requires Android Device Owner authorization; the package does not provision Device Owner.
+- Android accessibility and WebView limitations remain; not every website or protected/custom UI can be controlled.
+- Unauthenticated public Firebase writes are a serious security risk. Do not expose this database to untrusted users; a client-side Admin password does not secure RTDB.
+
+SAFE TESTING
+1. Keep the currently working APK installed until a replacement APK builds and passes device tests.
+2. Upload the full folder contents to the repository, preserving the vitRemote-main folder's internal paths.
+3. Run the GitHub Actions workflow and inspect the first actual Gradle error if it fails.
+4. Test the old HTTPS/PIN controller separately from AppPilot Firebase features.
+5. Treat cloud live video as not delivered until a real MediaProjection stream appears in the NEW AppPilot Admin panel without a local controller URL.
